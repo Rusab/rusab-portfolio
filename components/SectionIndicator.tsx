@@ -1,16 +1,15 @@
 'use client';
 
-import { Home, BookOpen, Brain, Bot, Award, Mail } from 'lucide-react';
+import { Home, BookOpen, Brain, Bot, Award, Mail, Briefcase } from 'lucide-react';
+import { useSectionScroll } from '@/hooks/useSectionScroll';
 
-interface SectionIndicatorProps {
-  currentSection: number;
-}
-
-export default function SectionIndicator({ currentSection }: SectionIndicatorProps) {
+export default function SectionIndicator() {
+  const currentSection = useSectionScroll();
   const sections = [
     { id: 'hero', icon: Home, label: 'Home' },
     { id: 'publications', icon: BookOpen, label: 'Publications' },
     { id: 'research', icon: Brain, label: 'Research' },
+    { id: 'experience', icon: Briefcase, label: 'Experience' },
     { id: 'robotics', icon: Bot, label: 'Robotics' },
     { id: 'achievements', icon: Award, label: 'Achievements' },
     { id: 'contact', icon: Mail, label: 'Contact' }
@@ -29,11 +28,10 @@ export default function SectionIndicator({ currentSection }: SectionIndicatorPro
         <button
           key={section.id}
           onClick={() => scrollToSection(index)}
-          className={`group relative p-3 rounded-lg transition-all duration-300 ${
-            currentSection === index
-              ? 'bg-blue-600 text-white scale-110'
-              : 'bg-black/40 backdrop-blur-xl border border-white/10 text-gray-500 hover:text-blue-400 hover:border-blue-500/50'
-          }`}
+          className={`group relative p-3 rounded-lg transition-all duration-300 ${currentSection === index
+            ? 'bg-blue-600 text-white scale-110'
+            : 'bg-black/40 backdrop-blur-xl border border-white/10 text-gray-500 hover:text-blue-400 hover:border-blue-500/50'
+            }`}
           title={section.label}
         >
           <section.icon className="w-5 h-5" />

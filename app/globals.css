@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+@theme {
+  --animate-scan: scan 4s linear infinite;
+
+  @keyframes scan {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(500%); }
+  }
+}
+
 :root {
   --background: #ffffff;
   --foreground: #050505;
@@ -92,4 +101,21 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Scan line that sweeps the body map */
+.body-scan {
+  animation: body-scan 5s linear infinite;
+}
+
+@keyframes body-scan {
+  from { transform: translateY(-60px); }
+  to { transform: translateY(480px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body-scan {
+    animation: none;
+    opacity: 0;
+  }
 }

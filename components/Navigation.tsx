@@ -1,13 +1,15 @@
 'use client';
 
 import { useEffect } from 'react';
-import { Home, BookOpen, Brain, Bot, Award, Mail } from 'lucide-react';
+import { Home, BookOpen, Brain, Bot, Award, Mail, Briefcase } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { usePathname, useRouter } from 'next/navigation';
+import { useSectionScroll } from '@/hooks/useSectionScroll';
 
 export default function Navigation() {
   const pathname = usePathname();
   const router = useRouter();
+  const currentSection = useSectionScroll();
 
   useEffect(() => {
     // Force dark mode for this theme initially
@@ -15,14 +17,20 @@ export default function Navigation() {
     localStorage.setItem('theme', 'dark');
   }, []);
 
+  // Same order as the home page sections in useSectionScroll.
   const navItems = [
     { name: 'Home', href: '/', icon: Home },
     { name: 'Publications', href: '/publications', icon: BookOpen },
     { name: 'Research', href: '/#research', icon: Brain },
+    { name: 'Experience', href: '/#experience', icon: Briefcase },
     { name: 'Robotics', href: '/robotics', icon: Bot },
     { name: 'Achievements', href: '/achievements', icon: Award },
     { name: 'Contact', href: '/#contact', icon: Mail },
   ];
+
+  // On the home page, highlight the section in view; elsewhere, the current page.
+  const isActive = (href: string, index: number) =>
+    pathname === '/' ? index === currentSection : pathname === href.replace('/#', '/');
 
   const handleNavClick = (href: string) => {
     if (href.startsWith('/#')) {
@@ -44,11 +52,12 @@ export default function Navigation() {
         animate={{ y: 0, opacity: 1 }}
         className="flex items-center gap-1 md:gap-2 px-2 md:px-4 py-2 md:py-3 bg-black/40 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl shadow-blue-900/20"
       >
-        {navItems.map((item) => (
+        {navItems.map((item, index) => (
           <div key={item.name} className="relative group">
             <button
               onClick={() => handleNavClick(item.href)}
-              className={`p-2 md:p-3 rounded-xl transition-all duration-300 ${(pathname === item.href || (item.href.startsWith('/#') && pathname === '/'))
+              aria-label={item.name}
+              className={`p-2 md:p-3 rounded-xl transition-all duration-300 ${isActive(item.href, index)
                 ? 'bg-blue-600/20 text-blue-400'
                 : 'text-gray-400 hover:text-white hover:bg-white/5'
                 }`}

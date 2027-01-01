@@ -1,52 +1,22 @@
 # How to Add Images to Your Portfolio
 
-## 📸 Achievement Images
+## 📸 Competition Photos
 
-### Step 1: Prepare Your Images
-- **Format:** JPG, PNG, or WebP
-- **Recommended Size:** 800x600 pixels (4:3 aspect ratio)
-- **File Size:** Keep under 500KB for fast loading
+Drop photos into `public/competitions/<slug>/`. They appear on the Competitions page automatically, sorted by filename (`01.jpg`, `02.jpg`, ...). The first one is the cover on the home page.
 
-### Step 2: Place Images in Public Folder
-1. Navigate to: `ml-researcher-portfolio/public/achievements/`
-2. Add your images with these names:
-   - `award1.jpg` - For your first achievement
-   - `award2.jpg` - For your second achievement
-   - `award3.jpg` - For your third achievement
+**New competition:** add an entry to `data/competitions.ts` (newest first), then create a folder in `public/competitions/` with the same `slug`. Set `featured: true` to show it on the home page.
 
-### Step 3: Update Achievement Data (Optional)
-If you want to add more achievements or change image names:
+## 🌀 Beyblade Photos
 
-1. Open: `components/Achievements.tsx`
-2. Find the `achievements` array
-3. Update or add entries:
+Drop photos into `public/beyblade/`. The rest of the page is in `app/beyblade/page.tsx`.
 
-```typescript
-{
-  title: "Your Award Title",
-  organization: "Organization Name",
-  date: "2024",
-  description: "Description of the award...",
-  icon: Trophy,  // or Award, Star, Medal
-  color: "text-yellow-500",  // color for the icon
-  image: "/achievements/your-image.jpg"  // ← Your image path
-}
-```
+After adding photos, rebuild or redeploy the site.
 
 ---
 
 ## 📄 CV File
 
-### Step 1: Prepare Your CV
-- **Format:** PDF only
-- **Filename:** Must be exactly `Rusab_Sarmun_CV.pdf`
-- **File Size:** Keep under 5MB
-
-### Step 2: Place in Public Folder
-1. Navigate to: `ml-researcher-portfolio/public/cv/`
-2. Add your CV file named: `Rusab_Sarmun_CV.pdf`
-
-The download button in the Hero section will automatically work!
+Replace `public/cv.pdf`, keeping that filename. The download button on the home page uses it.
 
 ---
 
@@ -119,83 +89,3 @@ Publications don't need images, but if you want to add paper thumbnails:
    - Just change extension: `.webp`
    - Next.js handles it automatically
 
----
-
-## 🔄 Adding More Achievements
-
-Want to add a 4th, 5th, or more achievements?
-
-1. Add images: `award4.jpg`, `award5.jpg`, etc.
-2. Edit `components/Achievements.tsx`
-3. Add to the array:
-
-```typescript
-const achievements = [
-  // ... existing awards ...
-  {
-    title: "New Award",
-    organization: "Organization",
-    date: "2025",
-    description: "Description...",
-    icon: Medal,  // Choose: Trophy, Award, Star, Medal
-    color: "text-green-500",  // Any Tailwind color
-    image: "/achievements/award4.jpg"
-  }
-];
-```
-
-The component will automatically display it in the grid!
-
----
-
-## ✅ Quick Checklist
-
-After adding images, verify:
-
-- [ ] Images are in `public/` directory (not `components/` or elsewhere)
-- [ ] Filenames match exactly (case-sensitive)
-- [ ] Images are web-optimized (< 500KB each)
-- [ ] CV is named exactly `Rusab_Sarmun_CV.pdf`
-- [ ] Image paths start with `/` (e.g., `/achievements/award1.jpg`)
-
----
-
-## 🐛 Troubleshooting
-
-### Images Not Showing?
-
-**Check:**
-1. File is in correct `public/` subfolder
-2. Filename matches exactly (including extension)
-3. Path starts with `/` in code
-4. Clear browser cache (Ctrl+Shift+R)
-5. Check browser console for errors
-
-### CV Not Downloading?
-
-**Check:**
-1. File is in `public/cv/` folder
-2. Named exactly: `Rusab_Sarmun_CV.pdf`
-3. File is actually a PDF (not renamed .doc)
-
----
-
-## 📁 Final Folder Structure
-
-```
-public/
-├── cv/
-│   └── Rusab_Sarmun_CV.pdf          ← Your CV
-├── achievements/
-│   ├── award1.jpg                    ← Achievement images
-│   ├── award2.jpg
-│   └── award3.jpg
-├── robotics/                         ← Optional
-│   ├── robot1.jpg
-│   └── robot2.jpg
-├── publications/                     ← Optional
-│   └── paper-thumbnails.jpg
-└── Rusab_Image.png                   ← Your profile photo
-```
-
-That's it! Your images will automatically appear on the website. 🎉

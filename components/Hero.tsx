@@ -3,6 +3,15 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Github, Linkedin, Mail, GraduationCap, BookOpen, Download } from 'lucide-react';
 import Image from 'next/image';
+import { hIndex, publications, totalCitations } from '@/data/publications';
+
+// The journal count comes from the Academic Service section of the CV.
+const stats = [
+  { value: totalCitations, label: 'citations' },
+  { value: hIndex, label: 'h-index' },
+  { value: publications.length, label: 'papers & preprints' },
+  { value: 12, label: 'journals reviewed for' },
+];
 
 export default function Hero() {
   return (
@@ -63,12 +72,12 @@ export default function Hero() {
 
             <div className="flex gap-4 md:gap-6 justify-center lg:justify-start">
               {[
-                { icon: Github, href: "https://github.com" },
-                { icon: Linkedin, href: "https://linkedin.com" },
+                { icon: Github, href: "https://github.com/Rusab" },
+                { icon: Linkedin, href: "https://www.linkedin.com/in/rusab-sarmun" },
                 { icon: GraduationCap, href: "https://scholar.google.com/citations?user=qXl9BcAAAAAJ&hl=en" },
                 { icon: BookOpen, href: "https://www.researchgate.net/profile/Rusab-Sarmun" },
                 { icon: Mail, href: "mailto:rusabsarmun@gmail.com" },
-                { icon: Download, href: "/cv/Rusab_Sarmun_CV.pdf", download: true }
+                { icon: Download, href: "/cv.pdf", download: true }
               ].map((social, i) => (
                 <a
                   key={i}
@@ -82,6 +91,15 @@ export default function Hero() {
                 </a>
               ))}
             </div>
+
+            <dl className="grid grid-cols-4 gap-3 md:gap-6 mt-6 md:mt-10 pt-5 md:pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+              {stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col-reverse justify-end">
+                  <dt className="text-[11px] md:text-sm text-gray-400 leading-tight">{stat.label}</dt>
+                  <dd className="text-xl md:text-3xl font-bold font-mono text-blue-400">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
           </motion.div>
 
           {/* Image / Hologram */}
@@ -95,7 +113,7 @@ export default function Hero() {
               {/* Holographic Container */}
               <div className="absolute inset-0 border border-blue-500/30 rounded-lg overflow-hidden">
                 {/* Scanline Animation */}
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-500/10 to-transparent h-[20%] animate-scan z-20 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-500/10 to-transparent h-[20%] motion-safe:animate-scan z-20 pointer-events-none" />
 
                 {/* Image */}
                 <div className="relative w-full h-full">

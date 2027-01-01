@@ -6,13 +6,11 @@ export function useSectionScroll() {
   const [currentSection, setCurrentSection] = useState(0);
 
   useEffect(() => {
-    // Only enable on desktop
-    if (window.innerWidth < 1024) return;
-
     const sections = [
       'hero',
       'publications',
       'research',
+      'experience',
       'robotics',
       'achievements',
       'contact'

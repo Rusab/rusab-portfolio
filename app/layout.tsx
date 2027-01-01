@@ -16,6 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://rusabsarmun.com"),
   title: "Rusab Sarmun | ML Researcher",
   description: "Portfolio of Rusab Sarmun, Machine Learning Researcher specializing in medical image analysis, deep learning, computer vision, and AI-driven healthcare solutions. Published researcher with expertise in TensorFlow, PyTorch, and medical imaging.",
   keywords: [
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://rusabsarmun.com",
     title: "Rusab Sarmun | ML Researcher",
-    description: "Machine Learning Researcher specializing in medical image analysis, deep learning, and AI-driven healthcare solutions. Published researcher with 20+ publications.",
+    description: "Machine Learning Researcher specializing in medical image analysis, deep learning, and AI-driven healthcare solutions. Published researcher with 25+ publications.",
     siteName: "Rusab Sarmun",
     images: [
       {

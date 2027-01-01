@@ -1,21 +1,21 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Search, BookOpen, Users, ExternalLink, Quote, ArrowRight } from 'lucide-react';
-import { publications } from '@/data/publications';
+import { byNewest, featuredPublications, hIndex, isPreprint, publications, scholarProfile, scholarUpdated, totalCitations } from '@/data/publications';
 import Link from 'next/link';
 import Image from 'next/image';
 
 interface PublicationsProps {
-  limit?: number;
+  /** Show only the selected papers, for the home page. */
+  featured?: boolean;
 }
 
-export default function Publications({ limit }: PublicationsProps) {
+export default function Publications({ featured }: PublicationsProps) {
   const [filter, setFilter] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
   const [sortBy, setSortBy] = useState('year'); // 'year' or 'citations'
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   const years = useMemo(() => {
     const yearSet = new Set(publications.map(p => p.year));
@@ -36,21 +36,13 @@ export default function Publications({ limit }: PublicationsProps) {
       if (sortBy === 'citations') {
         return b.citations - a.citations;
       }
-      return parseInt(b.year.toString()) - parseInt(a.year.toString());
+      return byNewest(a, b);
     });
 
     return filtered;
   }, [filter, searchTerm, sortBy]);
 
-  const displayedPublications = limit ? filteredPublications.slice(0, limit) : filteredPublications;
-
-  // Stats for the overview (only calculate on full list)
-  const totalCitations = publications.reduce((acc, curr) => acc + curr.citations, 0);
-  const totalPublications = publications.length;
-  const hIndex = publications
-    .slice() // Create a shallow copy to avoid modifying the original array
-    .sort((a, b) => b.citations - a.citations)
-    .filter((p, i) => p.citations >= i + 1).length;
+  const displayedPublications = featured ? featuredPublications : filteredPublications;
 
   return (
     <section id="publications" className="py-20 bg-transparent relative z-10">
@@ -62,14 +54,14 @@ export default function Publications({ limit }: PublicationsProps) {
           className="text-center mb-12"
         >
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-white">
-            RESEARCH <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-cyan-400">DATABASE</span>
+            {featured ? 'SELECTED' : 'RESEARCH'} <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-cyan-400">{featured ? 'PUBLICATIONS' : 'DATABASE'}</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg font-mono">
-            {'// ACCESSING PUBLICATION RECORDS...'}
+            {featured ? '// PEER-REVIEWED JOURNAL PAPERS' : '// ACCESSING PUBLICATION RECORDS...'}
           </p>
         </motion.div>
 
-        {!limit && (
+        {!featured && (
           <>
             {/* Stats Overview */}
             <motion.div
@@ -79,8 +71,8 @@ export default function Publications({ limit }: PublicationsProps) {
               className="grid grid-cols-3 md:grid-cols-3 gap-3 md:gap-6 mb-8 md:mb-12"
             >
               <div className="holographic-card p-3 md:p-6 rounded-xl text-center">
-                <div className="text-2xl md:text-4xl font-bold text-blue-400 mb-1 md:mb-2 font-mono">{totalPublications}</div>
-                <div className="text-gray-400 text-[10px] md:text-sm tracking-wider md:tracking-widest uppercase">Publications</div>
+                <div className="text-2xl md:text-4xl font-bold text-blue-400 mb-1 md:mb-2 font-mono">{publications.length}</div>
+                <div className="text-gray-400 text-[10px] md:text-sm tracking-wider md:tracking-widest uppercase">Papers & Preprints</div>
               </div>
               <div className="holographic-card p-3 md:p-6 rounded-xl text-center">
                 <div className="text-2xl md:text-4xl font-bold text-purple-400 mb-1 md:mb-2 font-mono">{totalCitations}</div>
@@ -92,6 +84,11 @@ export default function Publications({ limit }: PublicationsProps) {
               </div>
             </motion.div>
 
+            <p className="text-center text-sm font-mono text-gray-500 -mt-4 md:-mt-6 mb-8">
+              From{' '}
+              <a href={scholarProfile} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">Google Scholar</a>, {scholarUpdated}
+            </p>
+
             {/* Filters and Search */}
             <div className="bg-[#0A0A0A]/80 backdrop-blur-xl border border-white/5 rounded-xl p-6 mb-8 relative z-20">
               <div className="flex flex-col md:flex-row justify-between items-center gap-4">
@@ -100,7 +97,6 @@ export default function Publications({ limit }: PublicationsProps) {
                     <button
                       key={year}
                       onClick={() => {
-                        console.log('Clicked year:', year);
                         setFilter(year.toString());
                       }}
                       className={`px-4 py-2 rounded-none border text-sm font-mono transition-all whitespace-nowrap cursor-pointer ${filter === year.toString()
@@ -140,14 +136,11 @@ export default function Publications({ limit }: PublicationsProps) {
 
         {/* Publications List */}
         <div className="space-y-4">
-            {displayedPublications.map((pub, index) => {
-              const isExpanded = limit ? expandedIndex === index : true;
-              return (
+            {displayedPublications.map((pub) => (
               <div
                 key={pub.title}
                 className="bg-[#0A0A0A]/80 backdrop-blur-xl border border-white/5 shadow-lg transition-all duration-300 p-6 md:p-8 rounded-xl group relative z-10 hover:border-blue-500/50"
                 style={{ boxShadow: '0 0 30px -10px rgba(59, 130, 246, 0.3)' }}
-                onClick={() => limit && setExpandedIndex(isExpanded ? null : index)}
               >
                 <div className="flex flex-col md:flex-row gap-6">
                   {pub.image && (
@@ -167,7 +160,7 @@ export default function Publications({ limit }: PublicationsProps) {
                       <h3 className="text-xl md:text-xl font-bold text-white group-hover:text-blue-400 transition-colors leading-tight font-sans">
                         {pub.title}
                       </h3>
-                      <div className={`flex items-center gap-3 shrink-0 ${limit && !isExpanded ? 'md:flex' : 'flex'}`}>
+                      <div className="flex items-center gap-3 shrink-0">
                         {pub.quartile && (
                           <span className={`px-2 py-1 text-xs font-mono border ${pub.quartile === 'Q1'
                             ? 'bg-green-500/10 text-green-400 border-green-500/30'
@@ -176,13 +169,17 @@ export default function Publications({ limit }: PublicationsProps) {
                             [{pub.quartile}]
                           </span>
                         )}
+                        {isPreprint(pub) && (
+                          <span className="px-2 py-1 text-xs font-mono bg-white/5 text-gray-400 border border-white/10">
+                            PREPRINT
+                          </span>
+                        )}
                         <span className="px-2 py-1 text-xs font-mono bg-white/5 text-gray-400 border border-white/10">
                           {pub.year}
                         </span>
                       </div>
                     </div>
 
-                    {(isExpanded || !limit) && (
                       <>
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-400 mb-4 font-mono">
                           <Users className="w-4 h-4 text-blue-500" />
@@ -204,10 +201,8 @@ export default function Publications({ limit }: PublicationsProps) {
                           </div>
                         </div>
                       </>
-                    )}
                   </div>
 
-                  {(isExpanded || !limit) && (
                     <div className="flex md:flex-col justify-end gap-3 shrink-0">
                       <a
                         href={pub.link}
@@ -215,25 +210,22 @@ export default function Publications({ limit }: PublicationsProps) {
                         rel="noopener noreferrer"
                         className="p-3 rounded border border-white/10 text-gray-400 hover:bg-blue-600 hover:text-white hover:border-blue-500 transition-all"
                         title="View Paper"
-                        onClick={(e) => e.stopPropagation()}
                       >
                         <ExternalLink className="w-5 h-5" />
                       </a>
                     </div>
-                  )}
                 </div>
               </div>
-              );
-            })}
+            ))}
         </div>
 
-        {filteredPublications.length === 0 && (
+        {displayedPublications.length === 0 && (
           <div className="text-center py-12 text-gray-500 font-mono">
             {'// NO RECORDS FOUND'}
           </div>
         )}
 
-        {limit && (
+        {featured && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

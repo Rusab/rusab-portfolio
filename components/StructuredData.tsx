@@ -10,7 +10,7 @@ export default function StructuredData() {
     "email": "rusabsarmun@gmail.com",
     "sameAs": [
       "https://www.linkedin.com/in/rusab-sarmun",
-      "https://github.com/rusabsarmun",
+      "https://github.com/Rusab",
       "https://scholar.google.com/citations?user=qXl9BcAAAAAJ&hl=en",
       "https://www.researchgate.net/profile/Rusab-Sarmun"
     ],

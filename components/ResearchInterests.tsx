@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Brain, Eye, Activity, Database, Network, Cpu } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, Brain, Eye, Activity, Database, Network, Cpu } from 'lucide-react';
 
 export default function ResearchInterests() {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
@@ -96,6 +97,16 @@ export default function ResearchInterests() {
             </motion.div>
             );
           })}
+        </div>
+
+        <div className="mt-12 text-center">
+          <Link
+            href="/research"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-transparent border border-blue-500 text-blue-400 font-bold hover:bg-blue-500/10 transition-all font-mono tracking-wider"
+          >
+            PAPERS BY TOPIC
+            <ArrowRight className="w-5 h-5" />
+          </Link>
         </div>
 
         {/* Technical Expertise */}
