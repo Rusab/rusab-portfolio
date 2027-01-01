@@ -69,7 +69,7 @@ export default function Experience() {
                     className="text-center mb-16"
                 >
                     <h2 className="text-3xl md:text-5xl font-bold mb-4 text-white">
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">New</span> JOURNEY
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">MY</span> JOURNEY
                     </h2>
                     <p className="text-gray-400 max-w-2xl mx-auto text-lg font-mono">
                         {'// EXPERIENCE & EDUCATION'}

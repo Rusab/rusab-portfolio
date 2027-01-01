@@ -119,3 +119,70 @@ html {
     opacity: 0;
   }
 }
+
+/* Scarlet Blader page: the site's blues are remapped to reds. Registering them as colours lets them fade. */
+@property --color-blue-300 { syntax: '<color>'; inherits: true; initial-value: #93c5fd; }
+@property --color-blue-400 { syntax: '<color>'; inherits: true; initial-value: #60a5fa; }
+@property --color-blue-500 { syntax: '<color>'; inherits: true; initial-value: #3b82f6; }
+@property --color-blue-600 { syntax: '<color>'; inherits: true; initial-value: #2563eb; }
+@property --color-blue-800 { syntax: '<color>'; inherits: true; initial-value: #1e40af; }
+@property --color-blue-900 { syntax: '<color>'; inherits: true; initial-value: #1e3a8a; }
+@property --color-cyan-300 { syntax: '<color>'; inherits: true; initial-value: #67e8f9; }
+@property --color-cyan-400 { syntax: '<color>'; inherits: true; initial-value: #22d3ee; }
+@property --color-cyan-500 { syntax: '<color>'; inherits: true; initial-value: #06b6d4; }
+@property --color-orange-500 { syntax: '<color>'; inherits: true; initial-value: #f97316; }
+
+.scarlet-stage {
+  transition: --color-blue-300 0.9s ease, --color-blue-400 0.9s ease, --color-blue-500 0.9s ease, --color-blue-600 0.9s ease, --color-blue-800 0.9s ease, --color-blue-900 0.9s ease, --color-cyan-300 0.9s ease, --color-cyan-400 0.9s ease, --color-cyan-500 0.9s ease, --color-orange-500 0.9s ease;
+}
+
+.scarlet-stage[data-scarlet="true"] {
+  --color-blue-300: #fca5a5;
+  --color-blue-400: #f87171;
+  --color-blue-500: #ef4444;
+  --color-blue-600: #dc2626;
+  --color-blue-800: #7f1d1d;
+  --color-blue-900: #450a0a;
+  --color-cyan-300: #fecaca;
+  --color-cyan-400: #b91c1c;
+  --color-cyan-500: #b91c1c;
+  --color-orange-500: #ffffff;
+}
+
+.scarlet-glow {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 20%, rgba(185, 28, 28, 0.42), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 90% 100%, rgba(127, 29, 29, 0.35), transparent 70%);
+  clip-path: circle(0% at 50% 300px);
+}
+
+[data-scarlet="true"] .scarlet-glow {
+  clip-path: circle(150% at 50% 300px);
+  transition: clip-path 1.2s ease-out;
+}
+
+.scarlet-logo {
+  opacity: 0;
+  transform: scale(0.6) rotate(-8deg);
+}
+
+[data-scarlet="true"] .scarlet-logo {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.4s ease 0.45s, transform 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 0.45s;
+}
+
+[data-scarlet="true"] .scarlet-top {
+  opacity: 0;
+  transform: scale(1.9);
+  transition: opacity 0.35s ease 0.4s, transform 0.75s ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scarlet-stage,
+  .scarlet-stage .scarlet-glow,
+  .scarlet-stage .scarlet-logo,
+  .scarlet-stage .scarlet-top {
+    transition: none;
+  }
+}

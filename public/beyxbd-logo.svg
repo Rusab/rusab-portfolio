@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28 -63 858 237.5" role="img" aria-label="BeyX BD">
+  <!-- Made by scripts/make-logo.mjs; change that, not this. -->
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset=".3" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#A9AFB7"/>
+    </linearGradient>
+    <linearGradient id="xfill" x1="0" y1="-35" x2="0" y2="146.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#16181B"/>
+      <stop offset="1" stop-color="#060607"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <path transform="translate(0 0)" fill="url(#ink)" fill-rule="evenodd" d="M0 0H90A20 20 0 0 1 110 20V30A14 14 0 0 1 103 50A14 14 0 0 1 112 64V80A20 20 0 0 1 92 100H0ZM26 22H83A4 4 0 0 1 87 26V35A4 4 0 0 1 83 39H26ZM26 61H87A4 4 0 0 1 91 65V74A4 4 0 0 1 87 78H26Z"/>
+  <path transform="translate(122 0)" fill="url(#ink)" fill-rule="evenodd" d="M0 0H100V22H26V39H92V61H26V78H100V100H0Z"/>
+  <path transform="translate(232 0)" fill="url(#ink)" fill-rule="evenodd" d="M0 0H31L58 37L85 0H116L71 59V100H45V59Z"/>
+  <g transform="translate(329.36 0)">
+    <g opacity=".45" filter="url(#glow)"><path d="M174.24 -35L246.24 -35L72 146.5L0 146.5ZM179.88 -21.5L214.68 -21.5L66.36 133L31.56 133Z" fill="#39E75F" fill-rule="evenodd"/><path d="M11.04 -35L83.04 -35L257.28 146.5L185.28 146.5ZM42.6 -21.5L77.4 -21.5L225.72 133L190.92 133Z" fill="#FF2D44" fill-rule="evenodd"/></g>
+    <path d="M179.88 -21.5L214.68 -21.5L66.36 133L31.56 133Z" fill="url(#xfill)"/>
+    <path d="M174.24 -35L246.24 -35L72 146.5L0 146.5ZM179.88 -21.5L214.68 -21.5L66.36 133L31.56 133Z" fill="#39E75F" fill-rule="evenodd"/>
+    <path d="M42.6 -21.5L77.4 -21.5L225.72 133L190.92 133Z" fill="url(#xfill)"/>
+    <path d="M11.04 -35L83.04 -35L257.28 146.5L185.28 146.5ZM42.6 -21.5L77.4 -21.5L225.72 133L190.92 133Z" fill="#FF2D44" fill-rule="evenodd"/></g>
+  <path transform="translate(568 0)" fill="url(#ink)" fill-rule="evenodd" d="M0 0H90A20 20 0 0 1 110 20V30A14 14 0 0 1 103 50A14 14 0 0 1 112 64V80A20 20 0 0 1 92 100H0ZM26 22H83A4 4 0 0 1 87 26V35A4 4 0 0 1 83 39H26ZM26 61H87A4 4 0 0 1 91 65V74A4 4 0 0 1 87 78H26Z"/>
+  <path transform="translate(690 0)" fill="url(#ink)" fill-rule="evenodd" d="M0 0H80A32 32 0 0 1 112 32V68A32 32 0 0 1 80 100H0ZM26 22H74A14 14 0 0 1 88 36V64A14 14 0 0 1 74 78H26Z"/>
+  <text x="329.44" y="138" text-anchor="end" fill="#8B9098" font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="25" letter-spacing="8.5">BANGLADESH</text>
+</svg>
