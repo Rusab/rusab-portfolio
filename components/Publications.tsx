@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Search, BookOpen, Users, ExternalLink, Quote, ArrowRight } from 'lucide-react';
 import { byNewest, featuredPublications, hIndex, isPreprint, publications, scholarProfile, scholarUpdated, totalCitations } from '@/data/publications';
+import PaperVisual from './PaperVisual';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -142,7 +143,8 @@ export default function Publications({ featured }: PublicationsProps) {
                 className="bg-[#0A0A0A]/80 backdrop-blur-xl border border-white/5 shadow-lg transition-all duration-300 p-6 md:p-8 rounded-xl group relative z-10 hover:border-blue-500/50"
                 style={{ boxShadow: '0 0 30px -10px rgba(59, 130, 246, 0.3)' }}
               >
-                <div className="flex flex-col md:flex-row gap-6">
+                <div className={`flex flex-col gap-6 ${pub.visual ? 'lg:flex-row lg:gap-8' : 'md:flex-row'}`}>
+                  {pub.visual && <PaperVisual kind={pub.visual} />}
                   {pub.image && (
                     <div className="w-full md:w-48 h-32 shrink-0 overflow-hidden rounded border border-white/10 relative">
                       <div className="absolute inset-0 bg-blue-500/10 mix-blend-overlay" />
@@ -181,6 +183,9 @@ export default function Publications({ featured }: PublicationsProps) {
                     </div>
 
                       <>
+                        {pub.summary && (
+                          <p className="text-gray-300 leading-relaxed mb-5">{pub.summary}</p>
+                        )}
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-400 mb-4 font-mono">
                           <Users className="w-4 h-4 text-blue-500" />
                           {pub.authors.map((author, i) => (

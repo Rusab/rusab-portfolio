@@ -5,15 +5,16 @@ import Image from 'next/image';
 import ScarletStorm from './ScarletStorm';
 import SpinningTop from './SpinningTop';
 
-/** Opens in the site's blue, then turns scarlet. The colours are remapped in globals.css. */
+/** Opens in the site's blue, then turns scarlet once the logo has loaded. Until then the top keeps spinning. The colours are remapped in globals.css. */
 export default function ScarletStage({ children }: { children: ReactNode }) {
   const [scarlet, setScarlet] = useState(false);
+  const [logoReady, setLogoReady] = useState(false);
 
   useEffect(() => {
-    if (scarlet) return;
+    if (scarlet || !logoReady) return;
     const timer = setTimeout(() => setScarlet(true), 1100);
     return () => clearTimeout(timer);
-  }, [scarlet]);
+  }, [scarlet, logoReady]);
 
   return (
     <div data-scarlet={scarlet} className="scarlet-stage overflow-x-clip min-h-screen bg-[#050505] text-white flex flex-col relative">
@@ -35,7 +36,9 @@ export default function ScarletStage({ children }: { children: ReactNode }) {
             alt=""
             fill
             priority
-            sizes="(min-width: 768px) 500px, 340px"
+            unoptimized // already sized; resizing on request made the first visit slow
+            onLoad={() => setLogoReady(true)}
+            onError={() => setLogoReady(true)}
             className="scarlet-logo object-contain"
           />
         </button>

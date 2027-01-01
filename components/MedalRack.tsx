@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import Image from 'next/image';
+import SpinningTop from './SpinningTop';
 import type { BeybladeMedal } from '@/data/medals';
 
 const awardColor: Record<BeybladeMedal['metal'], string> = {
@@ -80,16 +81,17 @@ function useFlip(flipped: boolean) {
 
 function FlipMedal({ medal }: { medal: BeybladeMedal }) {
   const [flipped, setFlipped] = useState(false);
-  const face = 'absolute inset-0 rounded-full object-contain [backface-visibility:hidden]';
+  const [loaded, setLoaded] = useState({ front: false, back: false });
+  const ready = loaded.front && loaded.back;
   const { discRef, ribbonRef } = useFlip(flipped);
   const gradient = useId();
-  const sizes = '(min-width: 768px) 176px, 144px';
 
   return (
     <li className="w-[calc(50%-0.5rem)] md:w-52 flex flex-col items-center text-center">
       <button
         type="button"
         aria-pressed={flipped}
+        aria-busy={!ready}
         aria-label={`${medal.award}, ${medal.tournament}. Flip the medal over.`}
         onClick={() => setFlipped((f) => !f)}
         // A mouse flips by hovering; touch and keyboard flip by pressing.
@@ -109,16 +111,31 @@ function FlipMedal({ medal }: { medal: BeybladeMedal }) {
           </linearGradient>
           <path ref={ribbonRef} d={FLAT_RIBBON} fill={`url(#${gradient})`} stroke="var(--color-blue-800)" strokeLinejoin="round" />
         </svg>
-        <span className="relative block w-36 h-36 md:w-44 md:h-44 [perspective:900px]">
-          <span ref={discRef} className="absolute inset-0 [transform-style:preserve-3d]">
-            <Image src={`/medals/${medal.image}-front.webp`} alt="" fill sizes={sizes} className={face} />
-            <Image
-              src={`/medals/${medal.image}-back.webp`}
-              alt=""
-              fill
-              sizes={sizes}
-              className={`${face} [transform:rotateY(180deg)]`}
-            />
+        <span className="relative block w-36 h-36 md:w-44 md:h-44">
+          {/* A spinning top holds the medal's place until both photos are in. */}
+          <span
+            aria-hidden="true"
+            className={`absolute inset-0 flex items-center justify-center rounded-full border border-blue-500/30 bg-black/50 transition-opacity duration-500 ${ready ? 'opacity-0' : ''}`}
+          >
+            {!ready && <SpinningTop className="w-20 h-20 md:w-24 md:h-24" />}
+          </span>
+          <span className={`absolute inset-0 [perspective:900px] transition-opacity duration-500 ${ready ? '' : 'opacity-0'}`}>
+            <span ref={discRef} className="absolute inset-0 [transform-style:preserve-3d]">
+              {(['front', 'back'] as const).map((side) => (
+                <Image
+                  key={side}
+                  src={`/medals/${medal.image}-${side}.webp`}
+                  alt=""
+                  fill
+                  unoptimized // already sized; resizing on request made the first visit slow
+                  loading="eager"
+                  fetchPriority="low"
+                  onLoad={() => setLoaded((l) => ({ ...l, [side]: true }))}
+                  onError={() => setLoaded((l) => ({ ...l, [side]: true }))}
+                  className={`absolute inset-0 rounded-full object-contain [backface-visibility:hidden] ${side === 'back' ? '[transform:rotateY(180deg)]' : ''}`}
+                />
+              ))}
+            </span>
           </span>
         </span>
       </button>

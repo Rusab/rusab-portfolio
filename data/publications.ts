@@ -1,3 +1,5 @@
+import type { VisualKind } from '@/components/PaperVisual';
+
 export type ResearchArea = 'cardio' | 'neuro' | 'cancer' | 'imaging' | 'biosignals' | 'beyond' | 'reviews';
 
 export type BodyRegion =
@@ -20,6 +22,10 @@ export interface Publication {
   quartile?: string;
   sjr?: string;
   image?: string;
+  /** Animated illustration, drawn in components/PaperVisual.tsx. */
+  visual?: VisualKind;
+  /** What the work does, in plain words. */
+  summary?: string;
 }
 
 // When the citation counts below were last read from Google Scholar.
@@ -39,6 +45,8 @@ export const publications: Publication[] = [
     quartile: "Q1",
     sjr: "1.229",
     region: "brain",
+    visual: "glioma",
+    summary: "Glioblastoma is one of the most aggressive brain tumors, and its parts look different on every scan. Our system first finds the tumor, then zooms in and separates its regions, checking neighbouring slices for consistency. On 1,251 patients it reached a Dice score of 92.3% for the tumor core.",
     link: "https://doi.org/10.1016/j.bspc.2026.111346",
   },
   {
@@ -50,6 +58,8 @@ export const publications: Publication[] = [
     citations: 0,
     area: "cancer",
     region: "bone",
+    visual: "bone",
+    summary: "Bone tumors are rare and easy to misread on an X-ray. This model looks at the whole X-ray and a close-up of the tumor at the same time, and lets each view inform the other. It outlines the tumor (0.896 Dice) and names its type (0.928 F1).",
     link: "https://arxiv.org/abs/2609.28732",
   },
   {
@@ -61,6 +71,8 @@ export const publications: Publication[] = [
     citations: 0,
     area: "cardio",
     region: "neck",
+    visual: "plaque",
+    summary: "Plaque in the carotid artery can lead to a stroke. We outline the artery wall on MRI, turn it into 466 measurements, and use them to tell healthy from diseased. It was right 86.94% of the time, and better outlines led to better diagnoses.",
     link: "https://doi.org/10.1007/s13246-026-01809-0",
   },
   {
@@ -74,6 +86,8 @@ export const publications: Publication[] = [
     quartile: "Q1",
     sjr: "1.652",
     region: "teeth",
+    visual: "teeth",
+    summary: "Planning dental treatment gets easier when every tooth can be handled separately in 3D. We treat the teeth as a cloud of points and teach a network to tell them apart, even when they are crowded or unusual. It reached a mean IoU of 0.84, 10.2% better than the baseline.",
     link: "https://doi.org/10.1016/j.engappai.2026.114499",
   },
   {
@@ -84,6 +98,8 @@ export const publications: Publication[] = [
     year: 2026,
     citations: 18,
     area: "reviews",
+    visual: "unet",
+    summary: "U-Net is the network behind much of medical image segmentation, and it now has a large family of variants. This review walks through them, from the original to the transformer versions. It also looks at federated learning, where hospitals train a model together without sharing patient data.",
     link: "https://doi.org/10.1007/s00521-026-12198-6",
   },
   {
@@ -95,6 +111,8 @@ export const publications: Publication[] = [
     citations: 2,
     area: "imaging",
     region: "feet",
+    visual: "footseg",
+    summary: "Measuring a foot ulcer by hand is slow and imprecise, yet its size shows whether it is healing. Several networks trace the wound, and their outlines are merged into one. It scored 91.55% Dice, and 88.97% on a separate dataset it had not seen.",
     link: "https://doi.org/10.1007/s00521-025-11747-9",
   },
   {
@@ -105,6 +123,8 @@ export const publications: Publication[] = [
     year: 2026,
     citations: 79,
     area: "reviews",
+    visual: "cnn",
+    summary: "Convolutional neural networks are how computers learned to see. This review starts with the basic building blocks and follows the ideas that made them more accurate and cheaper to run, up to the hybrids with transformers. It closes with the problems that are still open.",
     link: "https://doi.org/10.1007/s00521-025-11827-w",
   },
   {
@@ -118,6 +138,8 @@ export const publications: Publication[] = [
     quartile: "Q1",
     sjr: "1.229",
     region: "lungs",
+    visual: "nodule",
+    summary: "A lung nodule on a chest X-ray can be an early sign of cancer, and it is easy to miss. We enhance each X-ray in four ways, score them, and let a second model weigh the results. Accuracy was 99.28% on our own test images and 89.40% on a completely different dataset.",
     link: "https://doi.org/10.1016/j.bspc.2025.108588",
   },
   {
@@ -129,6 +151,8 @@ export const publications: Publication[] = [
     citations: 1,
     area: "neuro",
     region: "spine",
+    visual: "neck",
+    summary: "A broken neck has to be spotted fast, but a CT scan is a huge 3D volume to search. We asked whether flat 2D views are enough to locate each vertebra, and they were: the results came close to the winning solution of the RSNA 2022 challenge. The F1 score was 82.28% per patient.",
     link: "https://arxiv.org/abs/2601.15235",
   },
   {
@@ -140,6 +164,8 @@ export const publications: Publication[] = [
     citations: 6,
     area: "biosignals",
     region: "arm",
+    visual: "movement",
+    summary: "We ran a challenge: can a computer tell which of seven arm movements someone is making? Twenty volunteers wore brain, muscle and motion sensors, and teams competed to decode the signals. Muscle and motion sensors won clearly, with a best F1 score of 0.85 against 0.35 for brain signals alone.",
     link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qXl9BcAAAAAJ&citation_for_view=qXl9BcAAAAAJ:ULOm3_A8WrAC",
   },
   {
@@ -151,6 +177,8 @@ export const publications: Publication[] = [
     citations: 9,
     area: "biosignals",
     region: "brain",
+    visual: "speech",
+    summary: "What if you could speak without making a sound? This challenge gave teams brain recordings of people silently thinking in Arabic and asked them to work out what was said. The paper brings together what they tried and how it went.",
     link: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qXl9BcAAAAAJ&citation_for_view=qXl9BcAAAAAJ:8k81kl-MbHgC",
   },
   {
@@ -162,6 +190,8 @@ export const publications: Publication[] = [
     citations: 27,
     area: "cancer",
     region: "pelvis",
+    visual: "prostate",
+    summary: "Grading prostate cancer depends on a pathologist's eye, and two experts can disagree. Our system grades small patches of a tissue slide, adds up how much of each grade it finds, and works out the overall grade. It agreed closely with the reference grades (0.9215 weighted kappa).",
     link: "https://doi.org/10.1007/s10278-025-01429-2",
   },
   {
@@ -173,6 +203,8 @@ export const publications: Publication[] = [
     citations: 0,
     area: "cancer",
     region: "lungs",
+    visual: "staging",
+    summary: "Lung cancer stage depends on clear rules, such as how big the tumor is and what it is close to. So instead of asking AI to guess the stage, we have it outline the anatomy, take the measurements and apply the rules. It was right 91.36% of the time, and doctors can check every step.",
     link: "https://arxiv.org/abs/2511.19367",
   },
   {
@@ -186,7 +218,9 @@ export const publications: Publication[] = [
     quartile: "Q1",
     sjr: "1.229",
     region: "heart",
-    featured: 3,
+    featured: 2,
+    visual: 'coronary',
+    summary: "Blocked heart arteries show up on an X-ray angiogram as thin spots in a tangle of vessels. One network traces the whole artery tree, reaching a Dice score of 90.35% on the ARCADE dataset. A second one hunts for the narrowing itself, which is much harder: its best Dice score is 60.59%.",
     link: "https://doi.org/10.1016/j.bspc.2025.108023",
   },
   {
@@ -198,6 +232,8 @@ export const publications: Publication[] = [
     citations: 3,
     area: "cardio",
     region: "heart",
+    visual: "casr",
+    summary: "X-rays of the heart arteries are often faint and grainy, and the narrow spots that matter most are the easiest to lose. CASR-Net cleans the image, traces the arteries, then removes stray marks. It reached a 76.10% Dice score across two public datasets.",
     link: "https://arxiv.org/abs/2510.27315",
   },
   {
@@ -211,6 +247,8 @@ export const publications: Publication[] = [
     quartile: "Q1",
     sjr: "1.447",
     region: "heart",
+    visual: "ecg",
+    summary: "An irregular heartbeat leaves a pattern in an ECG, but noise and differences between people can hide it. We turn the signal into a ring-shaped graph, which keeps the model light, and learn the rhythm from that. It sorted heart rhythms into four groups with 95.5% accuracy.",
     link: "https://doi.org/10.1016/j.compbiomed.2025.110536",
   },
   {
@@ -221,6 +259,8 @@ export const publications: Publication[] = [
     year: 2025,
     citations: 1,
     area: "beyond",
+    visual: "landfill",
+    summary: "Illegal landfills often go unnoticed until the damage is done. We trained models to spot them in aerial photos of northern Italy, and found that small, simple networks beat heavy ones, which tended to memorize the images. Combined, they reached 92.33% accuracy.",
     link: "https://arxiv.org/abs/2508.18315",
   },
   {
@@ -234,6 +274,8 @@ export const publications: Publication[] = [
     quartile: "Q1",
     sjr: "1.229",
     region: "brain",
+    visual: "stroke",
+    summary: "After a stroke, doctors need to know how much of the brain is affected. Different types of MRI each show part of the picture, so we combined three. Each one made the outline better, taking the Dice score from 83.88% to 87.49%.",
     link: "https://doi.org/10.1016/j.bspc.2025.107676",
   },
   {
@@ -246,6 +288,8 @@ export const publications: Publication[] = [
     area: "beyond",
     quartile: "Q2",
     sjr: "0.351",
+    visual: "tomato",
+    summary: "Picking tomatoes at the right time takes a trained eye. We taught a small AI model to find tomatoes and judge them as unripe, partly ripe or ripe. It runs on a Raspberry Pi, so it could ride along on a picking robot.",
     link: "https://doi.org/10.1088/2631-8695/ada720",
   },
   {
@@ -259,6 +303,8 @@ export const publications: Publication[] = [
     quartile: "Q1",
     sjr: "1.854",
     region: "spine",
+    visual: "lumbar",
+    summary: "MRI machines all produce slightly different images, which can trip up AI trained on only one. We used lower back scans from 12 different scanners to build a model that outlines the vertebrae and the discs between them. It reached a 91.03% Dice score.",
     link: "https://doi.org/10.1016/j.eswa.2024.125862",
   },
   {
@@ -270,6 +316,8 @@ export const publications: Publication[] = [
     citations: 10,
     area: "cancer",
     region: "lungs",
+    visual: "pdl1",
+    summary: "The share of lung cancer cells carrying a protein called PD-L1 helps decide who may benefit from immunotherapy. Counting them by eye is slow, so our system finds the tumor, picks out each cell and works out the score. It tracked the pathologist's scores closely (0.9635 correlation).",
     link: "https://doi.org/10.17305/bb.2025.12056",
   },
   {
@@ -283,6 +331,8 @@ export const publications: Publication[] = [
     quartile: "Q1",
     sjr: "7.948",
     region: "lungs",
+    visual: "checkpoint",
+    summary: "Some lung cancers use a protein called PD-L1 to hide from the immune system, and certain drugs can lift that disguise. This conference abstract presents a deep learning method for measuring PD-L1 automatically, which helps show who those drugs might suit.",
     link: "https://doi.org/10.1016/s1556-0864(25)00376-4",
   },
   {
@@ -296,6 +346,8 @@ export const publications: Publication[] = [
     quartile: "Q1",
     sjr: "1.447",
     region: "pelvis",
+    visual: "urethra",
+    summary: "Some boys are born with small valves that block the flow of urine and can damage their kidneys. Our method traces the urethra on an X-ray and compares its widths, because a high ratio points to a blockage. It was right 81.52% of the time, a first step towards a less subjective diagnosis.",
     link: "https://doi.org/10.1016/j.compbiomed.2024.109509",
   },
   {
@@ -309,6 +361,8 @@ export const publications: Publication[] = [
     quartile: "Q1",
     sjr: "1.053",
     region: "kidneys",
+    visual: "kidney",
+    summary: "Chronic kidney disease is often found late. We trained one set of models to tell healthy kidneys from diseased ones on MRI (94.38% accuracy), and another to outline the kidneys (91.57% Dice).",
     link: "https://doi.org/10.1016/j.compeleceng.2024.109613",
   },
   {
@@ -322,7 +376,9 @@ export const publications: Publication[] = [
     quartile: "Q1",
     sjr: "1.652",
     region: "neck",
-    featured: 2,
+    featured: 1,
+    visual: 'carotid',
+    summary: "A thickening carotid artery wall is an early warning sign of heart disease, but measuring it by hand is slow and varies from person to person. Our network combines coarse and fine detail to outline the wall on an ultrasound image, so its thickness can be measured automatically.",
     link: "https://doi.org/10.1016/j.engappai.2024.108050",
   },
   {
@@ -336,6 +392,9 @@ export const publications: Publication[] = [
     quartile: "Q1",
     sjr: "1.854",
     region: "lungs",
+    featured: 3,
+    visual: "embolism",
+    summary: "A blood clot in the lungs can be fatal, and the small ones at the edges are hard to see. Our system works like a radiologist, looking at the whole scan and then closer at suspicious areas, and uses that judgement to filter out false alarms. It reached 0.846 mAP, 3.7% above the earlier benchmark.",
     link: "https://doi.org/10.1016/j.eswa.2023.123029",
   },
   {
@@ -349,7 +408,8 @@ export const publications: Publication[] = [
     quartile: "Q1",
     sjr: "0.841",
     region: "feet",
-    featured: 1,
+    visual: 'ulcer',
+    summary: "Foot ulcers are a serious complication of diabetes, and finding them early can prevent an amputation. Two AI detectors look at the same photo separately, then their answers are blended into one, so each can catch what the other misses. It reached 86.4% mAP on the DFUC2020 dataset, 12.4% above the earlier benchmark.",
     link: "https://doi.org/10.1007/s12559-024-10267-3",
   },
   {
@@ -363,6 +423,8 @@ export const publications: Publication[] = [
     quartile: "Q1",
     sjr: "1.854",
     region: "breast",
+    visual: "her2",
+    summary: "HER2 is a protein that helps decide how a breast cancer is treated, and it is scored by how strongly the cells are stained. Our system scores small patches of a slide from 0 to 3+, then combines them into one result. It matched the experts' score on 88% of slides.",
     link: "https://doi.org/10.1016/j.eswa.2023.122051",
   },
 ];
