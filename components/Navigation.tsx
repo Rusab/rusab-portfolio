@@ -20,8 +20,8 @@ export default function Navigation() {
   // Same order as the home page sections in useSectionScroll.
   const navItems = [
     { name: 'Home', href: '/', icon: Home },
-    { name: 'Publications', href: '/publications', icon: BookOpen },
     { name: 'Research', href: '/#research', icon: Brain },
+    { name: 'Publications', href: '/publications', icon: BookOpen },
     { name: 'Experience', href: '/#experience', icon: Briefcase },
     { name: 'Robotics', href: '/robotics', icon: Bot },
     { name: 'Achievements', href: '/achievements', icon: Award },

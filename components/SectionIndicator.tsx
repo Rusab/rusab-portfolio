@@ -7,8 +7,8 @@ export default function SectionIndicator() {
   const currentSection = useSectionScroll();
   const sections = [
     { id: 'hero', icon: Home, label: 'Home' },
-    { id: 'publications', icon: BookOpen, label: 'Publications' },
     { id: 'research', icon: Brain, label: 'Research' },
+    { id: 'publications', icon: BookOpen, label: 'Publications' },
     { id: 'experience', icon: Briefcase, label: 'Experience' },
     { id: 'robotics', icon: Bot, label: 'Robotics' },
     { id: 'achievements', icon: Award, label: 'Achievements' },

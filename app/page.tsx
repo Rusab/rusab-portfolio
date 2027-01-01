@@ -22,13 +22,13 @@ export default function Home() {
       <div id="hero" className="lg:min-h-screen lg:snap-start">
         <Hero />
       </div>
+      <div id="research" className="lg:snap-start w-full">
+        <BodyMap />
+      </div>
       <div id="publications" className="lg:min-h-screen lg:snap-start lg:flex lg:items-center lg:justify-center w-full">
         <Publications featured />
       </div>
-      <div id="research" className="lg:snap-start w-full">
-        <BodyMap />
-        <ResearchInterests />
-      </div>
+      <ResearchInterests />
       <div id="experience" className="lg:min-h-screen lg:snap-start lg:flex lg:items-center lg:justify-center w-full">
         <Experience />
       </div>

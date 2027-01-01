@@ -6,14 +6,16 @@ export function useSectionScroll() {
   const [currentSection, setCurrentSection] = useState(0);
 
   useEffect(() => {
-    const sections = [
-      'hero',
-      'publications',
-      'research',
-      'experience',
-      'robotics',
-      'achievements',
-      'contact'
+    // Page order, with each section's position in the menus
+    const sections: [id: string, menuIndex: number][] = [
+      ['hero', 0],
+      ['research', 1],
+      ['publications', 2],
+      ['interests', 1], // also research
+      ['experience', 3],
+      ['robotics', 4],
+      ['achievements', 5],
+      ['contact', 6],
     ];
 
     // Update current section based on actual scroll position
@@ -21,9 +23,9 @@ export function useSectionScroll() {
       const scrollPosition = window.scrollY + window.innerHeight / 2;
 
       for (let i = sections.length - 1; i >= 0; i--) {
-        const element = document.getElementById(sections[i]);
+        const element = document.getElementById(sections[i][0]);
         if (element && element.offsetTop <= scrollPosition) {
-          setCurrentSection(i);
+          setCurrentSection(sections[i][1]);
           break;
         }
       }
