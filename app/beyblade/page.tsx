@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { ArrowRight, Facebook, Github, Instagram, Medal, Radio, ScanLine, TrendingUp } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, Brain, Facebook, Github, Instagram, Medal, Radio, ScanLine, TrendingUp } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import MedalRack from '@/components/MedalRack';
@@ -87,6 +88,16 @@ export default function BeybladePage() {
         {/* Photos dropped into public/beyblade/ show up here. */}
         <div className="mt-12">
           <PhotoGallery photos={getPhotos('beyblade')} label="Beyblade" />
+        </div>
+
+        {/* The site's own blue, written out because this page turns the theme blues red. */}
+        <div className="mt-20 text-center">
+          <p className="text-gray-300 text-lg text-balance mb-4">When the beys stop spinning, I teach machines to learn.</p>
+          <Link href="/" className="group inline-flex items-center gap-3 text-lg font-bold text-[#60a5fa] hover:text-[#93c5fd] transition-colors">
+            <Brain className="w-6 h-6" />
+            <span>Meet my researcher side</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
         </div>
       </main>
       <Footer />

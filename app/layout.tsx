@@ -90,7 +90,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth dark">
+    <html lang="en" data-scroll-behavior="smooth" className="scroll-smooth dark">
       <head>
         <StructuredData />
       </head>
